@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHADKO Global Advertising Manager</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    background: #111;
+    color: gold;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    box-sizing: border-box;
+}
+
+button {
+    background: #111;
+    color: gold;
+    padding: 14px;
+    border: none;
+    width: 100%;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #eee;
+}
+</style>
+</head>
+
+<>
+
+<header>
+<h1>SHADKO GLOBAL</h1>
+<p>Advertising Manager</p>
+</header>
+
+<div class="container">
+
+<h2>Create Your Advertisement</h2>
+
+<input id="product" placeholder="Enter product or business name">
+
+<select id="platform">
+<option>Facebook</option>
+<option>Instagram</option>
+<option>WhatsApp</option>
+<option>TikTok</option>
+</select>
+
+<textarea id="description"
+placeholder="Describe your product or service"></textarea>
+
+<input id="price" placeholder="Enter product price">
+
+<button onclick="createAd()">Generate Advertisement</button>
+
+<div id="result">
+Your advertisement will appear here.
+</div>
+
+</div>
+
+<script>
+function createAd() {
+    let product = document.getElementById("product").value.trim();
+    let platform = document.getElementById("platform").value;
+    let description = document.getElementById("description").value.trim();
+    let price = document.getElementById("price").value;
+
+    if (!product || !description) {
+        alert("Please enter product and description");
+        return;
+    }
+
+    let ads = JSON.parse(localStorage.getItem("shadkoAds") || "[]");
+
+    let ad = {
+        id: Date.now(),
+        product: product,
+        platform: platform,
+        description: description,
+        price: price,
+        status: "Draft",
+        created: new Date().toLocaleDateString()
+    };
+
+    ads.push(ad);
+    localStorage.setItem("shadkoAds", JSON.stringify(ads));
+
+    document.getElementById("result").innerHTML =
+        "<h3>Advertisement Saved Successfully!</h3>" +
+        "<p>Product: " + product + "</p>" +
+        "<p>Platform: " + platform + "</p>" +
+        "<p>Status: Draft</p>";
+
+    alert("SHADKO advertisement saved!");
+}
+
+function renderAds() {
+    let ads = JSON.parse(localStorage.getItem("shadkoAds") || "[]");
+    let result = document.getElementById("result");
+
+    if (!ads.length) return;
+
+    result.innerHTML = "<h3>Saved Advertisements</h3>";
+
+    ads.forEach(ad => {
+        result.innerHTML +=
+            "<div><h4>" + ad.product + "</h4>" +
+            "<p>" + ad.description + "</p>" +
+            "<p>Platform: " + ad.platform + "</p>" +
+            "<p>Status: " + ad.status + "</p></div>";
+    });
+}
+
+renderAds();
+
+
+let product = document.getElementById("product").value;
+let platform = document.getElementById("platform").value;
+let description = document.getElementById("description").value;
+let price = document.getElementById("price").value;
+
+if (!product || !description) {
+    alert("Please enter product name and description.");
+    return;
+}
+
+document.getElementById("result").innerHTML =
+"<h3>" + product + "</h3>" +
+"<p>" + description + "</p>" +
+"<p>Price: " + (price || "Contact us") + "</p>" +
+"<p>Platform: " + platform + "</p>" +
+"<strong>Powered by SHADKO Global</strong>";
+}
+</script>
+<style>
+.admin-dashboard {
+  padding: 18px;
+  background: #f1f5f9;
+  color: #172554;
+  border-radius: 12px;
+  font-family: Arial;
+}
+.admin-dashboard h2 {color:#123b75;}
+.ad-stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.ad-stat {
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  border-left:4px solid #1769aa;
+}
+.ad-stat strong {
+  display:block;
+  font-size:25px;
+  margin-top:8px;
+}
+.ad-actions button {
+  padding:10px;
+  margin:5px 3px;
+  border:0;
+  border-radius:6px;
+  background:#1769aa;
+  color:white;
+}
+.ad-actions button.reject {background:#c62828;}
+</style>
+
+<div class="admin-dashboard">
+<h2>SHADKO Advertising Manager</h2>
+<p>Campaign Administration Centre</p>
+
+<div id="campaignList">
+
+  <h4>Create New Campaign</h4>
+
+  <form id="campaignForm">
+
+    <label>Campaign Name</label>
+    <input type="text" id="campaignName"
+    placeholder="Enter campaign name" required>
+
+    <label>Advertising Budget (KSh)</label>
+    <input type="number" id="campaignBudget"
+    placeholder="Enter budget" required>
+
+    <label>Campaign Description</label>
+    <textarea id="campaignDescription"
+    placeholder="Describe your campaign"></textarea>
+
+    <label>Campaign Status</label>
+    <select id="campaignStatus">
+      <option value="Draft">Draft</option>
+      <option value="Active">Active</option>
+      <option value="Paused">Paused</option>
+    </select>
+
+    <button type="submit">Create Campaign</button>
+
+  </form>
+
+  <h4>Registered Campaigns</h4>
+
+  <div id="registeredCampaigns">
+    No campaigns registered yet.
+  </div>
+
+</div><div id="campaignList">
+
+  <h4>Create New Campaign</h4>
+
+  <form id="campaignForm">
+
+    <label>Campaign Name</label>
+    <input type="text" id="campaignName"
+    placeholder="Enter campaign name" required>
+
+    <label>Advertising Budget (KSh)</label>
+    <input type="number" id="campaignBudget"
+    placeholder="Enter budget" required>
+
+    <label>Campaign Description</label>
+    <textarea id="campaignDescription"
+    placeholder="Describe your campaign"></textarea>
+
+    <label>Campaign Status</label>
+    <select id="campaignStatus">
+      <option value="Draft">Draft</option>
+      <option value="Active">Active</option>
+      <option value="Paused">Paused</option>
+    </select>
+
+    <button type="submit">Create Campaign</button>
+
+  </form>
+
+  <h4>Registered Campaigns</h4>
+
+  <div id="registeredCampaigns">
+    No campaigns registered yet.
+  </div>
+
+</div>
