@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>SHADKO Global | Advertising & Campaign Manager 5.0</title>
+<style>
+:root{--navy:#111827;--navy2:#1f2937;--gold:#eab308;--bg:#f3f4f6;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e5e7eb;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:white;padding:20px 16px;text-align:center;border-bottom:4px solid var(--gold)}
+header h1{font-size:22px;margin:0 0 5px}header p{margin:0;color:#d1d5db;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:18px 14px 40px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
+.toolbar h2{font-size:20px;margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.button{border:0;border-radius:8px;padding:11px 14px;font-weight:700;cursor:pointer;font-size:14px}
+.primary{background:var(--navy);color:#fff}.gold{background:var(--gold);color:#111827}.light{background:#e5e7eb;color:#111827}.danger{background:#fee2e2;color:#991b1b}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 1px 2px #00000008}
+.metric-label{font-size:12px;color:var(--muted);margin-bottom:8px}.metric-value{font-size:25px;font-weight:800}.metric-note{font-size:11px;color:var(--muted);margin-top:5px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.panel h3{margin:0 0 14px;font-size:17px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chart-wrap{height:210px;position:relative}.chart-wrap canvas{width:100%;height:100%}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}
+.status{display:inline-block;padding:5px 8px;border-radius:99px;font-size:11px;font-weight:700}.active{background:#dcfce7;color:#166534}.paused{background:#fef3c7;color:#92400e}.completed{background:#e0e7ff;color:#3730a3}.draft{background:#e5e7eb;color:#374151}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field input,.field select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:white}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;padding:18px;overflow:auto}.modal.show{display:grid;place-items:center}.modal-box{background:#fff;border-radius:14px;padding:20px;width:min(520px,100%);max-height:92vh;overflow:auto}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.empty{text-align:center;color:var(--muted);padding:24px}.small{font-size:12px;color:var(--muted)}.notice{background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:9px;font-size:12px;color:#854d0e;margin-bottom:16px}
+.ad-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ad-field{margin-bottom:11px}.ad-field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.ad-field input,.ad-field select,.ad-field textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:14px Arial;background:#fff}.ad-output{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:9px;padding:14px;min-height:90px;white-space:pre-wrap;font-size:14px}.ad-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ad-actions button{flex:1}.section-kicker{font-size:12px;color:var(--muted);margin:-6px 0 14px}.ad-panel{border-top:4px solid var(--gold)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-value{font-size:21px}}
+@media(max-width:420px){.form-grid{grid-template-columns:1fr}.toolbar h2{width:100%}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SHADKO GLOBAL</h1>
+  <p>Advertising & Campaign Manager</p>
+</header>
+<main>
+  <div class="toolbar">
+    <h2>Campaign dashboard</h2>
+    <div class="actions">
+      <button class="light" id="exportBtn">Export CSV</button>
+      <button class="gold" id="addBtn">+ New campaign</button>
+    </div>
+  </div>
+  <section class="panel ad-panel">
+    <h3>Advertisement generator</h3>
+    <p class="section-kicker">Create ready-to-use promotional copy for your product or service.</p>
+    <div class="ad-grid">
+      <div class="ad-field"><label for="adProduct">Product or business name</label><input id="adProduct" placeholder="e.g. SHADKO Global"></div>
+      <div class="ad-field"><label for="adPlatform">Advertising platform</label><select id="adPlatform"><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>TikTok</option><option>Google Ads</option></select></div>
+    </div>
+    <div class="ad-field"><label for="adDescription">Product or service description</label><textarea id="adDescription" rows="3" placeholder="Describe the benefits and features"></textarea></div>
+    <div class="ad-field"><label for="adPrice">Price (optional)</label><input id="adPrice" placeholder="e.g. KSh 1,500"></div>
+    <button class="primary" id="generateAdBtn" type="button" onclick="generateAdvertisement()">Generate advertisement</button>
+    <div style="height:10px"></div><div class="ad-output" id="adOutput" aria-live="polite">Your advertisement will appear here.</div>
+    <div class="ad-actions"><button class="light" id="copyAdBtn" type="button">Copy advertisement</button></div>
+  </section>
+  <div class="notice"><strong>Important:</strong> Campaigns and figures are saved in this browser on this device. Enter results from Facebook, Instagram, Google Ads or TikTok manually. Live platform data is not connected; analytics are calculated from the figures you record.</div>
+  <section class="grid" aria-label="Campaign overview">
+    <div class="card"><div class="metric-label">Total campaigns</div><div class="metric-value" id="totalMetric">0</div><div class="metric-note">All saved campaigns</div></div>
+    <div class="card"><div class="metric-label">Active campaigns</div><div class="metric-value" id="activeMetric">0</div><div class="metric-note">Currently running</div></div>
+    <div class="card"><div class="metric-label">Completed campaigns</div><div class="metric-value" id="completedMetric">0</div><div class="metric-note">Marked completed</div></div>
+    <div class="card"><div class="metric-label">Total amount spent</div><div class="metric-value" id="spendMetric">KSh 0</div><div class="metric-note">Recorded advertising spend</div></div>
+  </section>
+  <section class="grid" aria-label="Reach and budget">
+    <div class="card"><div class="metric-label">Total budget</div><div class="metric-value" id="budgetMetric">KSh 0</div><div class="metric-note">Combined planned budgets</div></div>
+    <div class="card"><div class="metric-label">Budget remaining</div><div class="metric-value" id="remainingMetric">KSh 0</div><div class="metric-note">Budget less recorded spend</div></div>
+    <div class="card"><div class="metric-label">Total impressions</div><div class="metric-value" id="impressionsMetric">0</div><div class="metric-note">Recorded reach events</div></div>
+    <div class="card"><div class="metric-label">Total clicks</div><div class="metric-value" id="clicksMetric">0</div><div class="metric-note">Recorded clicks</div></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h3>Performance overview</h3><span class="small">Impressions and clicks by campaign</span></div>
+    <div class="chart-wrap"><canvas id="performanceChart" role="img" aria-label="Bar chart comparing campaign impressions and clicks"></canvas></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h3>Spend versus attributed revenue</h3><span class="small">KSh · entered campaign figures</span></div>
+    <div class="chart-wrap"><canvas id="revenueChart" role="img" aria-label="Bar chart comparing campaign spend and attributed revenue"></canvas></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h3>Your campaigns</h3><span class="small" id="campaignCount">0 campaigns</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Campaign</th><th>Platform</th><th>Budget</th><th>Spend</th><th>Impressions</th><th>Reach</th><th>Clicks</th><th>Conversions</th><th>CTR</th><th>ROAS</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="campaignRows"></tbody>
+      </table>
+      <div id="emptyState" class="empty">No campaigns yet. Tap “New campaign” to add your first campaign.</div>
+    </div>
+  </section>
+  <section class="panel">
+    <h3>Analytics summary</h3>
+    <div class="grid" style="margin:0">
+      <div><div class="metric-label">Click-through rate (CTR)</div><div class="metric-value" id="ctrMetric">0%</div></div>
+      <div><div class="metric-label">Average cost per click</div><div class="metric-value" id="cpcMetric">KSh 0</div></div>
+      <div><div class="metric-label">Total conversions</div><div class="metric-value" id="conversionsMetric">0</div></div>
+      <div><div class="metric-label">Conversion rate</div><div class="metric-value" id="conversionRateMetric">0%</div></div>
+      <div><div class="metric-label">Cost per conversion</div><div class="metric-value" id="costPerConversionMetric">KSh 0</div></div>
+      <div><div class="metric-label">Attributed revenue</div><div class="metric-value" id="revenueMetric">KSh 0</div></div>
+      <div><div class="metric-label">Return on ad spend (ROAS)</div><div class="metric-value" id="roasMetric">0.00x</div></div>
+      <div><div class="metric-label">Average frequency</div><div class="metric-value" id="frequencyMetric">0.00</div></div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="year"></span> SHADKO Global · Advertising & Campaign Manager 5.0 · Local browser storage with expanded analytics.</footer>
+
+<div class="modal" id="campaignModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box">
+  <h3 id="modalTitle">Create campaign</h3>
+  <form id="campaignForm">
+   <input type="hidden" id="campaignId">
+   <div class="form-grid">
+    <div class="field"><label for="name">Campaign name *</label><input id="name" required maxlength="70" placeholder="e.g. January product launch"></div>
+    <div class="field"><label for="platform">Platform</label><select id="platform"><option>Facebook</option><option>Instagram</option><option>Google Ads</option><option>TikTok</option><option>Other</option></select></div>
+    <div class="field"><label for="budget">Budget (KSh)</label><input id="budget" type="number" min="0" step="1" value="0"></div>
+    <div class="field"><label for="spend">Amount spent (KSh)</label><input id="spend" type="number" min="0" step="1" value="0"></div>
+    <div class="field"><label for="impressions">Impressions</label><input id="impressions" type="number" min="0" step="1" value="0"></div>
+    <div class="field"><label for="reach">Reach</label><input id="reach" type="number" min="0" step="1" value="0"></div>
+    <div class="field"><label for="clicks">Clicks</label><input id="clicks" type="number" min="0" step="1" value="0"></div>
+    <div class="field"><label for="conversions">Conversions</label><input id="conversions" type="number" min="0" step="1" value="0"></div>
+    <div class="field"><label for="revenue">Attributed revenue (KSh)</label><input id="revenue" type="number" min="0" step="1" value="0"></div>
+    <div class="field"><label for="status">Status</label><select id="status"><option>Active</option><option>Paused</option><option>Completed</option></select></div>
+   </div>
+   <p class="small">Enter results from your advertising platform. Reach is the number of people/accounts reached; revenue is sales attributed to this campaign. This dashboard does not automatically fetch Meta, Google or TikTok data.</p>
+   <div class="modal-actions"><button type="button" class="light" id="cancelBtn">Cancel</button><button type="submit" class="primary">Save campaign</button></div>
+  </form>
+ </div>
+</div>
+<script>
+const STORAGE_KEY = "shadko_campaign_manager_v3";
+const NEW_STORAGE_KEY = "shadko_campaign_manager_v4";
+const number = value => Math.max(0, Number(value) || 0);
+let campaigns = [];
+try {
+ const saved = localStorage.getItem(NEW_STORAGE_KEY) || localStorage.getItem(STORAGE_KEY) || "[]";
+ campaigns = JSON.parse(saved);
+ if (!Array.isArray(campaigns)) campaigns=[];
+ campaigns = campaigns.map(c=>({...c,reach:number(c.reach),revenue:number(c.revenue)}));
+} catch(e) { campaigns=[]; }
+const $ = id => document.getElementById(id);
+const money = value => "KSh " + Math.round(value).toLocaleString("en-KE");
+const fmt = value => Math.round(value).toLocaleString("en-KE");
+function save(){ localStorage.setItem(NEW_STORAGE_KEY, JSON.stringify(campaigns)); render(); }
+function render(){
+ const total=campaigns.length, impressions=campaigns.reduce((s,c)=>s+number(c.impressions),0), reach=campaigns.reduce((s,c)=>s+number(c.reach),0), clicks=campaigns.reduce((s,c)=>s+number(c.clicks),0), spend=campaigns.reduce((s,c)=>s+number(c.spend),0), budget=campaigns.reduce((s,c)=>s+number(c.budget),0), conversions=campaigns.reduce((s,c)=>s+number(c.conversions),0), revenue=campaigns.reduce((s,c)=>s+number(c.revenue),0);
+ const active=campaigns.filter(c=>c.status==="Active").length, completed=campaigns.filter(c=>c.status==="Completed").length;
+ $("totalMetric").textContent=fmt(total); $("activeMetric").textContent=fmt(active); $("completedMetric").textContent=fmt(completed); $("impressionsMetric").textContent=fmt(impressions); $("clicksMetric").textContent=fmt(clicks); $("spendMetric").textContent=money(spend); $("budgetMetric").textContent=money(budget); $("remainingMetric").textContent=money(budget-spend);
+ $("ctrMetric").textContent=(impressions?((clicks/impressions)*100).toFixed(2):"0.00")+"%";
+ $("cpcMetric").textContent=money(clicks?spend/clicks:0); $("conversionsMetric").textContent=fmt(conversions);
+ $("conversionRateMetric").textContent=(clicks?((conversions/clicks)*100).toFixed(2):"0.00")+"%";
+ $("costPerConversionMetric").textContent=money(conversions?spend/conversions:0);
+ $("revenueMetric").textContent=money(revenue);
+ $("roasMetric").textContent=(spend? (revenue/spend).toFixed(2):"0.00")+"x";
+ $("frequencyMetric").textContent=(reach? (impressions/reach).toFixed(2):"0.00");
+ $("campaignCount").textContent=total+" campaign"+(total===1?"":"s");
+ $("emptyState").style.display=total?"none":"block";
+ $("campaignRows").innerHTML=campaigns.map(c=>`<tr><td><strong>${escapeHtml(c.name)}</strong></td><td>${escapeHtml(c.platform)}</td><td>${money(c.budget)}</td><td>${money(c.spend)}</td><td>${fmt(c.impressions)}</td><td>${fmt(c.reach)}</td><td>${fmt(c.clicks)}</td><td>${fmt(c.conversions)}</td><td>${(c.impressions?c.clicks/c.impressions*100:0).toFixed(2)}%</td><td>${(c.spend?c.revenue/c.spend:0).toFixed(2)}x</td><td><span class="status ${String(c.status).toLowerCase()}">${escapeHtml(c.status)}</span></td><td><button class="light" onclick="editCampaign('${c.id}')">Edit</button> <button class="danger" onclick="deleteCampaign('${c.id}')">Delete</button></td></tr>`).join("");
+ drawChart(); drawRevenueChart();
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function openModal(c){
+ $("campaignForm").reset(); $("campaignId").value=c?.id||""; $("modalTitle").textContent=c?"Edit campaign":"Create campaign";
+ $("name").value=c?.name||""; $("platform").value=c?.platform||"Facebook"; $("budget").value=c?.budget??0; $("spend").value=c?.spend??0;
+ $("impressions").value=c?.impressions??0; $("reach").value=c?.reach??0; $("clicks").value=c?.clicks??0; $("conversions").value=c?.conversions??0; $("revenue").value=c?.revenue??0; $("status").value=c?.status||"Active";
+ $("campaignModal").classList.add("show"); $("name").focus();
+}
+function closeModal(){$("campaignModal").classList.remove("show");}
+$("addBtn").addEventListener("click",()=>openModal());
+$("cancelBtn").addEventListener("click",closeModal);
+$("campaignModal").addEventListener("click",e=>{if(e.target===$("campaignModal"))closeModal();});
+$("campaignForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const id=$("campaignId").value||String(Date.now());
+ const c={id,name:$("name").value.trim(),platform:$("platform").value,budget:number($("budget").value),spend:number($("spend").value),impressions:number($("impressions").value),reach:number($("reach").value),clicks:number($("clicks").value),conversions:number($("conversions").value),revenue:number($("revenue").value),status:$("status").value};
+ if(c.spend>c.budget && c.budget>0 && !confirm("Amount spent is greater than the budget. Save anyway?"))return;
+ const index=campaigns.findIndex(x=>x.id===id); if(index>=0)campaigns[index]=c;else campaigns.push(c);
+ save();closeModal();
+});
+window.editCampaign=id=>{const c=campaigns.find(x=>x.id===id);if(c)openModal(c);};
+window.deleteCampaign=id=>{const c=campaigns.find(x=>x.id===id);if(c&&confirm('Delete "'+c.name+'"?')){campaigns=campaigns.filter(x=>x.id!==id);save();}};
+$("exportBtn").addEventListener("click",()=>{
+ const rows=[["Campaign","Platform","Budget KSh","Spend KSh","Impressions","Reach","Clicks","Conversions","CTR %","Conversion rate %","Revenue KSh","ROAS","Cost per conversion KSh","Status"],...campaigns.map(c=>[c.name,c.platform,c.budget,c.spend,c.impressions,c.reach||0,c.clicks,c.conversions,c.impressions?(c.clicks/c.impressions*100).toFixed(2):0,c.clicks?(c.conversions/c.clicks*100).toFixed(2):0,c.revenue||0,c.spend?(c.revenue||0)/c.spend:0,c.conversions?c.spend/c.conversions:0,c.status])];
+ const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="shadko-campaigns.csv";a.click();URL.revokeObjectURL(url);
+});
+function drawChart(){
+ const canvas=$("performanceChart"),ctx=canvas.getContext("2d"),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ canvas.width=Math.max(300,rect.width)*dpr;canvas.height=210*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const w=canvas.width/dpr,h=210;ctx.clearRect(0,0,w,h);
+ const data=campaigns.slice(0,6),max=Math.max(1,...data.map(c=>c.impressions));
+ if(!data.length){ctx.fillStyle="#64748b";ctx.font="14px Arial";ctx.textAlign="center";ctx.fillText("Add campaigns to see performance comparisons",w/2,105);return;}
+ const left=35,top=18,bottom=42,usable=h-top-bottom,group=(w-left-12)/data.length,bar=Math.min(22,group*.28);
+ ctx.strokeStyle="#e5e7eb";ctx.fillStyle="#64748b";ctx.font="10px Arial";ctx.textAlign="right";
+ for(let i=0;i<4;i++){let y=top+usable*i/3;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-8,y);ctx.stroke();ctx.fillText(fmt(max*(1-i/3)),left-5,y+3);}
+ data.forEach((c,i)=>{let x=left+i*group+group/2,ih=c.impressions/max*usable,ch=c.clicks/max*usable;ctx.fillStyle="#d4a900";ctx.fillRect(x-bar-2,top+usable-ih,bar,ih);ctx.fillStyle="#2563eb";ctx.fillRect(x+2,top+usable-ch,bar,ch);ctx.fillStyle="#475569";ctx.textAlign="center";ctx.fillText(c.name.length>10?c.name.slice(0,9)+"…":c.name,x,h-20);});
+}
+function drawRevenueChart(){
+ const canvas=$("revenueChart"),ctx=canvas.getContext("2d"),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ canvas.width=Math.max(300,rect.width)*dpr;canvas.height=210*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const w=canvas.width/dpr,h=210;ctx.clearRect(0,0,w,h);
+ const data=campaigns.slice(0,6),max=Math.max(1,...data.flatMap(c=>[number(c.spend),number(c.revenue)]));
+ if(!data.length){ctx.fillStyle="#64748b";ctx.font="14px Arial";ctx.textAlign="center";ctx.fillText("Add campaigns and revenue figures to compare returns",w/2,105);return;}
+ const left=38,top=18,bottom=42,usable=h-top-bottom,group=(w-left-12)/data.length,bar=Math.min(22,group*.27);
+ ctx.strokeStyle="#e5e7eb";ctx.fillStyle="#64748b";ctx.font="10px Arial";ctx.textAlign="right";
+ for(let i=0;i<4;i++){let y=top+usable*i/3;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-8,y);ctx.stroke();ctx.fillText(money(max*(1-i/3)).replace("KSh ",""),left-5,y+3);}
+ data.forEach((c,i)=>{let x=left+i*group+group/2,sp=number(c.spend)/max*usable,rv=number(c.revenue)/max*usable;ctx.fillStyle="#2563eb";ctx.fillRect(x-bar-2,top+usable-sp,bar,sp);ctx.fillStyle="#15803d";ctx.fillRect(x+2,top+usable-rv,bar,rv);ctx.fillStyle="#475569";ctx.textAlign="center";ctx.fillText(c.name.length>10?c.name.slice(0,9)+"…":c.name,x,h-20);});
+}
+
+function generateAdvertisement(){
+ const product=$("adProduct").value.trim();
+ const platform=$("adPlatform").value;
+ const description=$("adDescription").value.trim();
+ const price=$("adPrice").value.trim();
+ const output=$("adOutput");
+ if(!product || !description){
+   output.textContent="Please enter the product or business name AND a short description above, then tap Generate advertisement again.";
+   if(!product) $("adProduct").focus(); else $("adDescription").focus();
+   return;
+ }
+ const priceLine=price?`\nPrice: ${price}.`:"";
+ const platformLine=platform==="WhatsApp"?"\n\nMessage us on WhatsApp today!":"\n\nContact us today to learn more or place your order.";
+ const copy=`✨ ${product} — discover something great!\n\n${description}${priceLine}${platformLine}\n\n#${product.replace(/[^a-z0-9]/gi,"")} #SHADKOGlobal`;
+ output.textContent=copy;
+}
+window.generateAdvertisement=generateAdvertisement;
+$("generateAdBtn").addEventListener("click",e=>{e.preventDefault();generateAdvertisement();});
+$("copyAdBtn").addEventListener("click",async()=>{
+ const copy=$("adOutput").textContent;
+ if(!copy || copy==="Your advertisement will appear here."){alert("Generate an advertisement first.");return;}
+ try{await navigator.clipboard.writeText(copy);alert("Advertisement copied.");}
+ catch(e){const area=document.createElement("textarea");area.value=copy;document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();alert("Advertisement copied.");}
+});
+
+window.addEventListener("resize",()=>{drawChart();drawRevenueChart();});$("year").textContent=new Date().getFullYear();render();
+</script>
+</body>
+</html>
